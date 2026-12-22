@@ -195,6 +195,7 @@ html.nb-off .top{top:0}
 .days{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .days button{width:46px;height:46px;border-radius:12px;border:1px solid var(--linie);font-family:"Tenor Sans";font-size:13px;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:border-color .2s,background .2s,color .2s}
 .days button small{font-size:9px;opacity:.6;letter-spacing:.04em}
+@media (max-width:460px),(min-width:901px) and (max-width:1120px){.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:310px}.days button{width:100%}}
 .days button.on{background:var(--lack);color:var(--gold-3);border-color:var(--lack)}
 .days button.zu{color:rgba(42,26,30,.4)}
 .dayinfo{margin-top:12px;font-family:"Prata";font-size:24px}
