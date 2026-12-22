@@ -702,7 +702,27 @@ header.top .nav a:after{background:var(--perl)}
 @media (max-width:1000px){.vx-strip .vx-m{object-position:50% 20%!important}
   .vx-shade{background:linear-gradient(180deg,rgba(10,30,29,.6) 0,rgba(10,30,29,0) 120px),linear-gradient(180deg,rgba(10,30,29,0) 58%,var(--samt) 100%)!important}}
 </style>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="anprobe-22-12">
+.ap-mini{display:none}
+/* Fläschchen: beim Anheben bleibt die Trefferfläche unten stehen, sonst zittert es am Rand */
+.live .ap-s:not(.on):hover:after{content:"";position:absolute;left:0;right:0;top:100%;height:5px}
+.ap-glass img.neu{opacity:0}
+.ihrset{display:flex;align-items:center;gap:16px;max-width:560px;margin:0 0 26px;padding:12px 18px 12px 12px;border-radius:6px;background:var(--papier);box-shadow:0 0 0 1px var(--gold-2)}
+.ihrset[hidden],.siset[hidden]{display:none}
+.ihrset img{width:60px;height:75px;object-fit:cover;border-radius:4px;flex:none}
+.ihrset div{flex:1;min-width:0}
+.ihrset .ap-k{margin:0 0 2px}
+.ihrset b{display:block;font:400 18px "Prata";line-height:1.3;color:var(--tinte)}
+.ihrset em{display:block;font-style:normal;font-size:13px;color:var(--tinte-2);margin-top:2px}
+.ihrset a{flex:none;padding:12px 0;font-size:14px;color:var(--lack);text-decoration:underline;text-underline-offset:4px}
+.infocard .siset{margin:16px 0 14px;font-size:15px;color:var(--tinte)}
+@media (max-width:1000px){
+.ap-step:has(.ap-mini)>div{position:relative;padding-right:120px;min-height:134px}
+@media (max-width:600px){.ap-step:has(.ap-mini) .ap-cols{display:grid;grid-template-columns:repeat(4,30px);gap:20px 12px}}
+.ap-mini{display:block;position:absolute;right:0;top:0;width:104px;height:130px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px var(--gold-2)}
+}
+</style>
+</head>
 <body>
 
 <header class="top" id="top">
@@ -758,6 +778,7 @@ header.top .nav a:after{background:var(--perl)}
       <h2 class="t" data-en="Where shall <em>it be?</em>">Wo darf <em>es sein?</em></h2></div>
       <p class="lead" data-en="Old Town or Neuwiesen – both studios work from the same menu. Take whichever is closer.">Altstadt oder Neuwiesen – beide Studios arbeiten nach derselben Karte. Nehmen Sie das, was näher liegt.</p>
     </div>
+    <div class="ihrset" id="ihrSet" hidden><img alt="" aria-hidden="true" width="60" height="75"><div><span class="ap-k" data-en="Your set">Ihr Set</span><b></b><em></em></div><a href="#atelier" data-en="Change">Ändern</a></div>
     <div class="stages reveal" role="tablist" aria-label="Salon wählen">
       <button class="stagecard on" data-s="altstadt" role="tab" aria-selected="true">
         <img loading="lazy" src="img/v_wartebereich.webp" alt="Wartebereich: Samtsofa, Marmortisch, zwei Tassen Kaffee">
@@ -786,6 +807,7 @@ header.top .nav a:after{background:var(--perl)}
         <h4 id="siName">VERNIS Altstadt</h4>
         <p class="addr" id="siAddr">Marktgasse 7, 8400 Winterthur</p>
         <div class="chips" id="siChips"></div>
+        <p class="siset" id="siSet" hidden></p>
         <div class="acts" id="siActs"></div>
       </div>
       <div class="infocard" id="infoHours">
@@ -807,16 +829,16 @@ header.top .nav a:after{background:var(--perl)}
       <button class="wandchip" id="wandChip" hidden><i></i><span data-en="Take the colour from the shelf">Farbe vom Regal mitnehmen</span></button>
     </div>
 <div class="anprobe" id="anprobe">
-      <figure class="ap-pic"><div class="ap-glass"><img id="apA" alt="" src="img/anprobe/medium-mandel-nude-none.webp"><img id="apB" alt="" aria-hidden="true"></div>
+      <figure class="ap-pic"><div class="ap-glass"><img id="apA" alt="" src="img/anprobe/medium-mandel-nude-none.webp"></div>
         <figcaption id="apCap"></figcaption></figure>
       <div class="ap-steps">
         <div class="ap-step"><span class="ap-n">1</span><div><span class="ap-k" data-en="Length">Länge</span><div class="ap-row" id="apLen" role="radiogroup" aria-label="Länge"><button class="ap-t" data-l="kurz"><span data-en="Short">Kurz</span></button><button class="ap-t" data-l="medium"><span data-en="Medium">Medium</span></button><button class="ap-t" data-l="lang"><span data-en="Long">Lang</span></button><button class="ap-t" data-l="xl"><span data-en="Extra long">Extra lang</span></button></div></div></div>
         <div class="ap-step"><span class="ap-n">2</span><div><span class="ap-k" data-en="Shape">Form</span><div class="ap-row" id="apForm" role="radiogroup" aria-label="Form">
           <button class="ap-t" data-f="mandel"><span data-en="Almond">Mandel</span></button><button class="ap-t" data-f="eckig"><span data-en="Square">Eckig</span></button></div></div></div>
-        <div class="ap-step"><span class="ap-n">3</span><div><span class="ap-k" data-en="Colour">Farbe</span> <span class="ap-cn" id="apCn"></span><div class="ap-cols" id="apCols" role="radiogroup" aria-label="Farbe"><button class="ap-s" data-c="rosa" style="--c:#DA9898" aria-label="Rosé"><i></i></button><button class="ap-s" data-c="mauve" style="--c:#9E6062" aria-label="Mauve"><i></i></button><button class="ap-s" data-c="flieder" style="--c:#B1899F" aria-label="Flieder"><i></i></button><button class="ap-s" data-c="nude" style="--c:#CA867C" aria-label="Nude"><i></i></button><button class="ap-s" data-c="rot" style="--c:#910B1E" aria-label="Kirschrot"><i></i></button><button class="ap-s" data-c="bordeaux" style="--c:#531A20" aria-label="Bordeaux"><i></i></button><button class="ap-s" data-c="aqua" style="--c:#87ADAA" aria-label="Aqua"><i></i></button><button class="ap-s" data-c="schwarz" style="--c:#221916" aria-label="Schwarz"><i></i></button></div></div></div>
+        <div class="ap-step"><span class="ap-n">3</span><div><span class="ap-k" data-en="Colour">Farbe</span> <span class="ap-cn" id="apCn"></span><img class="ap-mini" id="apMini" alt="" aria-hidden="true" width="104" height="130" src="img/anprobe/medium-mandel-nude-none.webp"><div class="ap-cols" id="apCols" role="radiogroup" aria-label="Farbe"><button class="ap-s" data-c="rosa" style="--c:#DA9898" aria-label="Rosé"><i></i></button><button class="ap-s" data-c="mauve" style="--c:#9E6062" aria-label="Mauve"><i></i></button><button class="ap-s" data-c="flieder" style="--c:#B1899F" aria-label="Flieder"><i></i></button><button class="ap-s" data-c="nude" style="--c:#CA867C" aria-label="Nude"><i></i></button><button class="ap-s" data-c="rot" style="--c:#910B1E" aria-label="Kirschrot"><i></i></button><button class="ap-s" data-c="bordeaux" style="--c:#531A20" aria-label="Bordeaux"><i></i></button><button class="ap-s" data-c="aqua" style="--c:#87ADAA" aria-label="Aqua"><i></i></button><button class="ap-s" data-c="schwarz" style="--c:#221916" aria-label="Schwarz"><i></i></button></div></div></div>
         <div class="ap-sum"><div><span class="ap-k" data-en="Your set">Ihr Set</span><b id="apName"></b><em id="apTime"></em></div>
           <div class="ap-pr"><small>CHF</small><span id="apPrice"></span></div></div>
-        <a class="btn btn-ink ap-go" href="#salons" data-en="Book this set">Dieses Set buchen</a>
+        <a class="btn btn-ink ap-go" id="apGo" href="#salons" data-en="Book this set">Dieses Set buchen</a>
       </div>
     </div>
   </div>
@@ -1211,10 +1233,25 @@ if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;con
 (()=>{const ap=$('#anprobe');if(!ap)return;
 const COLS=[["rosa", "Ros\u00e9", "Ros\u00e9", "#DA9898"], ["mauve", "Mauve", "Mauve", "#9E6062"], ["flieder", "Flieder", "Lilac", "#B1899F"], ["nude", "Nude", "Nude", "#CA867C"], ["rot", "Kirschrot", "Cherry", "#910B1E"], ["bordeaux", "Bordeaux", "Bordeaux", "#531A20"], ["aqua", "Aqua", "Aqua", "#87ADAA"], ["schwarz", "Schwarz", "Black", "#221916"]],LENS=[["kurz", "Kurz", "Short"], ["medium", "Medium", "Medium"], ["lang", "Lang", "Long"], ["xl", "Extra lang", "Extra long"]],PR={"len": {"kurz": [90, 60], "medium": [140, 75], "lang": [170, 90], "xl": [200, 120]}, "fx": {"none": [0, 0], "chrome": [20, 15], "cat": [15, 15], "glitzer": [15, 15]}};
 let st={l:'medium',f:'mandel',c:'nude'};
-const src=()=>`img/anprobe/${st.l}-${st.f}-${st.c}-none.webp`;
-let A=$('#apA'),B=$('#apB'),cur=A.getAttribute('src'),tok=0;
-function show(){const s=src();if(s===cur)return;cur=s;const my=++tok;const im=new Image();im.src=s;(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(my!==tok)return;
-  B.style.transition='none';B.style.opacity=0;B.src=s;void B.offsetWidth;B.style.transition='';B.style.opacity=1;setTimeout(()=>{if(my!==tok)return;A.src=s;B.style.transition='none';B.style.opacity=0},380)})}
+/* Kurz Eckig in Rosé, Kirschrot, Bordeaux: Lack statt Chrom */
+const datei=(l,f,c)=>`img/anprobe/${l}-${f}-${c}-none${l==='kurz'&&f==='eckig'&&/^(rosa|rot|bordeaux)$/.test(c)?'_v2':''}.webp`,src=()=>datei(st.l,st.f,st.c);
+/* Foto: das bisherige bleibt stehen, bis das neue wirklich geladen ist; bei Netzfehler neuer Versuch */
+const glas=$('.ap-glass'),mini=$('#apMini');let da=$('#apA').getAttribute('src'),laeuft='',warte=0;
+const cap=l=>{const en=typeof lang!=='undefined'&&lang==='en';$('#apCap').textContent=l?(en?'Photo is loading':'Foto wird geladen'):(en?'Example photo · your set':'Beispielfoto · Ihr Set')};
+function zeige(s,u){da=s;laeuft='';clearTimeout(warte);cap(false);mini.src=u;
+  const n=new Image();n.alt='';n.className='neu';n.src=u;glas.appendChild(n);void n.offsetWidth;n.classList.remove('neu');
+  setTimeout(()=>{while(n.parentNode&&glas.firstElementChild!==n)glas.firstElementChild.remove()},400);setzSet();preload()}
+function lade(s,k){laeuft=s;const im=new Image(),u=k?s+'?r='+k:s;im.onload=()=>{if(s===src()&&s!==da)zeige(s,u)};
+  im.onerror=()=>{if(s!==src()||s===da)return;laeuft='';if(k<3)setTimeout(()=>{if(s===src()&&s!==da&&!laeuft)lade(s,k+1)},[1500,4000,10000][k])};im.src=u}
+function show(){const s=src();clearTimeout(warte);if(s===da){laeuft='';cap(false);return}warte=setTimeout(()=>cap(true),500);if(laeuft!==s)lade(s,0)}
+addEventListener('online',()=>{if(src()!==da){laeuft='';show()}});
+/* Preis und Dauer kommen aus der Preisliste auf derselben Seite */
+const ZEILE={kurz:'Gel-Overlay kurz',medium:'Gel-Overlay lang',lang:'Tip-Verlängerung, ganzes Set',xl:'Modellage auf Schablone, ganzes Set'};
+Object.keys(ZEILE).forEach(l=>{const r=$$('#pkList .prow').find(x=>x.querySelector('span').textContent.trim()===ZEILE[l]);if(r)PR.len[l]=[parseInt(r.querySelector('b').textContent),parseInt(r.querySelector('small').textContent)]});
+/* gewähltes Set geht mit zur Studiowahl */
+let gebucht=false;function setzSet(){if(!gebucht)return;const en=lang==='en',b=$('#ihrSet'),p=PR.len[st.l],n=$('#apName').textContent,z='CHF '+p[0]+' · '+$('#apTime').textContent;
+  b.hidden=false;b.querySelector('img').src=mini.src;b.querySelector('b').textContent=n;b.querySelector('em').textContent=z;const t=$('#siSet');t.hidden=false;t.textContent=(en?'Your set: ':'Ihr Set: ')+n}
+$('#apGo').addEventListener('click',()=>{gebucht=true;setzSet()});
 function render(){const en=typeof lang!=='undefined'&&lang==='en';
   $$('#apLen .ap-t').forEach(b=>{const on=b.dataset.l===st.l;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   $$('#apForm .ap-t').forEach(b=>{const on=b.dataset.f===st.f;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
@@ -1223,17 +1260,16 @@ function render(){const en=typeof lang!=='undefined'&&lang==='en';
   const fn=en?(st.f==='mandel'?'almond':'square'):(st.f==='mandel'?'Mandel':'Eckig');
   $('#apCn').textContent=en?C[2]:C[1];
   $('#apName').textContent=[en?L[2]:L[1],fn,en?C[2]:C[1]].join(' · ');
-  $('#apCap').textContent=en?'Example photo · your set':'Beispielfoto · Ihr Set';
-  $('#apPrice').textContent=p[0];$('#apTime').textContent=(en?'approx. ':'ca. ')+p[1]+(en?' min · new set':' Min. · neues Set');
-  show();preload()}
-let pre=new Set();function preload(){COLS.forEach(c=>{const s=`img/anprobe/${st.l}-${st.f}-${c[0]}-none.webp`;if(!pre.has(s)){pre.add(s);const i=new Image();i.src=s}})}
+  $('#apPrice').textContent=p[0];$('#apTime').textContent=(en?'approx. ':'ca. ')+p[1]+(en?' min · ':' Min. · ')+ZEILE[st.l].split(',')[0].replace('-','‑');
+  show();setzSet()}
+let pre=new Set();function preload(){COLS.forEach(c=>{const s=datei(st.l,st.f,c[0]);if(!pre.has(s)){pre.add(s);const i=new Image();i.fetchPriority='low';i.onerror=()=>pre.delete(s);i.src=s}})}
 $$('#apLen .ap-t').forEach(b=>b.addEventListener('click',()=>{st.l=b.dataset.l;render()}));
 $$('#apForm .ap-t').forEach(b=>b.addEventListener('click',()=>{st.f=b.dataset.f;render()}));
 $$('.ap-s').forEach(b=>b.addEventListener('click',()=>{st.c=b.dataset.c;render()}));
 /* Farbe vom Regal übernehmen */
 const ch=$('#wandChip');if(ch)ch.addEventListener('click',()=>{const v=getComputedStyle(H).getPropertyValue('--pick').trim().replace('#','');if(v.length!==6)return;const q=[0,2,4].map(i=>parseInt(v.slice(i,i+2),16));let best=0,bd=1e9;COLS.forEach((c,k)=>{const h=c[3].slice(1);const w=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));const d=w.reduce((s,x,i)=>s+(x-q[i])**2,0);if(d<bd){bd=d;best=k}});st.c=COLS[best][0];render();$('#anprobe').scrollIntoView({behavior:'smooth',block:'center'})});
 window.__konfLang=()=>render();
-render();
+render();preload();
 })();
 
 /* ===== №104 Leiste unten weg, sobald «Ihr Set» mit Preis im Bild ist ===== */
